@@ -1,0 +1,23 @@
+[project]
+name = "whisper-file"
+version = "0.1.0"
+description = "Convert audio/video files to SRT subtitles using Whisper AI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+dependencies = [
+    "faster-whisper>=0.10.0",
+    "torch>=2.0.0,<2.10",  # CUDA 12 builds; 2.10+ ships CUDA 13 which ctranslate2 >=4.7 can't find
+]
+
+[project.scripts]
+whisper-file = "whisper_file.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["whisper_file*"]
